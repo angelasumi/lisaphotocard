@@ -74,9 +74,9 @@ document.getElementById("x2").addEventListener("click",function(){location.reloa
 var torn=false;
 document.getElementById("ob").addEventListener("click",tear);
 var fy=0,fon=false;
-document.getElementById("fa").addEventListener("touchstart",function(e){if(!torn){fy=e.touches[0].clientY;fon=true;reqG()}});
+document.getElementById("fa").addEventListener("touchstart",function(e){if(!torn){fy=e.touches[0].clientY;fon=true}});
 document.getElementById("fa").addEventListener("touchmove",function(e){if(!fon||torn)return;if(e.touches[0].clientY-fy>45){fon=false;tear()}});
-document.getElementById("fa").addEventListener("touchend",function(){fon=false});
+document.getElementById("fa").addEventListener("touchend",function(){fon=false;reqG()});
 function tear(){if(torn)return;torn=true;reqG();
   document.getElementById("ht").style.opacity="0";
   document.getElementById("ob").style.opacity="0";
@@ -116,9 +116,9 @@ function initFlip(){
 }
 function setH(a,hx,hy,o){var h=document.querySelectorAll(".hl");for(var i=0;i<h.length;i++){h[i].style.setProperty("--a",a+"deg");h[i].style.setProperty("--x",(hx-60)+"%");h[i].style.setProperty("--y",(hy-60)+"%");h[i].style.setProperty("--r",a+"deg");h[i].style.setProperty("--cx",hx+"%");h[i].style.setProperty("--cy",hy+"%");h[i].style.setProperty("--o",o)}}
 function onT(e){var g=e.gamma||0,b=e.beta||0,bn=Math.max(-60,Math.min(60,b-45));ppx=Math.max(-20,Math.min(20,-g*.6));ppy=Math.max(-14,Math.min(14,-bn*.35));if(!SW&&!ST){tx=Math.max(-12,Math.min(12,g*.35));ty=Math.max(-10,Math.min(10,bn*.25))}setH(135+g*2.5,50+g*1.8,50+bn,Math.min(1,(Math.abs(g)+Math.abs(bn))/20))}
-var gyroOn=false,iosGyro=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
+var gyroOn=false,gyroPending=false,iosGyro=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
 function attachGyro(){if(gyroOn)return;gyroOn=true;window.addEventListener("deviceorientation",onT);try{sessionStorage.setItem("gyro","1")}catch(e){}}
-function reqG(){if(gyroOn)return;if(iosGyro){try{DeviceOrientationEvent.requestPermission().then(function(s){if(s==="granted")attachGyro()}).catch(function(){})}catch(e){}}else if(window.DeviceOrientationEvent){attachGyro()}}
+function reqG(){if(gyroOn||gyroPending)return;if(iosGyro){gyroPending=true;try{DeviceOrientationEvent.requestPermission().then(function(s){gyroPending=false;if(s==="granted")attachGyro()}).catch(function(){gyroPending=false})}catch(e){gyroPending=false}}else if(window.DeviceOrientationEvent){attachGyro()}}
 if(!iosGyro&&window.DeviceOrientationEvent)attachGyro();
 if(iosGyro){try{if(sessionStorage.getItem("gyro")==="1")attachGyro()}catch(e){}}
 
