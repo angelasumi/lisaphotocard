@@ -50,7 +50,7 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 <video class="fv" id="vid" muted playsinline preload="auto"></video>
 <img src="foil.png"/>
 </div></div>
-<div class="ht" id="ht">&darr; Swipe down to tear open</div>
+<div class="ht" id="ht">&darr; Tap or swipe down to tear open</div>
 <button class="ob" id="ob">Tear open</button>
 </div>
 <div class="v off" id="s2">
@@ -73,6 +73,7 @@ document.getElementById("x1").addEventListener("click",function(){location.reloa
 document.getElementById("x2").addEventListener("click",function(){location.reload()});
 var torn=false;
 document.getElementById("ob").addEventListener("click",tear);
+document.getElementById("fa").addEventListener("click",tear);
 var fy=0,fon=false;
 document.getElementById("fa").addEventListener("touchstart",function(e){if(!torn){fy=e.touches[0].clientY;fon=true}reqG()});
 document.getElementById("fa").addEventListener("touchmove",function(e){if(!fon||torn)return;if(e.touches[0].clientY-fy>30){fon=false;reqG();tear()}});
