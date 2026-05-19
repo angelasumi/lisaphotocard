@@ -36,9 +36,6 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 .nfo p{font-size:13px;color:rgba(255,255,255,.35)}
 .sb{width:85vw;max-width:320px;padding:15px;border:none;border-radius:100px;background:linear-gradient(90deg,#3B82E8,#6366F1);color:#fff;font-size:16px;font-weight:600;cursor:pointer;opacity:0;animation:up .5s ease forwards .5s;transform:translateY(10px)}
 .fh{margin-top:12px;font-size:11px;color:rgba(255,255,255,.18);opacity:0;animation:up .5s ease forwards .7s;transform:translateY(10px)}
-.pts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-.pt{position:absolute;border-radius:50%;opacity:0}
-@keyframes bst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 .cpop{animation:cpop .7s cubic-bezier(.3,1.5,.6,1) forwards}
 @keyframes cpop{0%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
 </style>
@@ -54,7 +51,6 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 <button class="ob" id="ob">Tear open</button>
 </div>
 <div class="v off" id="s2">
-<div class="pts" id="pts"></div>
 <button class="xb" id="x2">&times;</button>
 <div class="cz" id="cz"><div class="c3" id="c3">
 <div class="cf" id="cf"><img id="ci" src="lisa.png"/>
@@ -99,10 +95,9 @@ function go(){if(shown)return;shown=true;
     document.getElementById("s2").classList.remove("off");
     var c=document.getElementById("c3");c.classList.add("cpop");
     c.addEventListener("animationend",function(){c.style.animation="none";A=0;c.style.transform="rotateY(0deg)"},{"once":true});
-    burst();initFlip();initHolo();
+    initFlip();initHolo();
   },150);
 }
-function burst(){var c=document.getElementById("pts"),cl=["#c9a0dc","#e8d5b7","#fff","#7b5ea7","#f5e6d0","#4A90D9"];for(var i=0;i<28;i++){var p=document.createElement("div");p.className="pt";var a=(Math.PI*2*i)/28,d=60+Math.random()*140;p.style.cssText="left:50%;top:30%;width:"+(2+Math.random()*4)+"px;height:"+(2+Math.random()*4)+"px;background:"+cl[i%cl.length]+";--dx:"+Math.cos(a)*d+"px;--dy:"+Math.sin(a)*d+"px;animation:bst "+(0.4+Math.random()*0.4)+"s ease-out forwards "+(Math.random()*0.1)+"s";c.appendChild(p)}}
 var F=false,SW=false,ST=false,A=0,tx=0,ty=0,cx2=0,cy2=0,ppx=0,ppy=0,qx=0,qy=0;
 function raf(){cx2+=(tx-cx2)*.12;cy2+=(ty-cy2)*.12;qx+=(ppx-qx)*.1;qy+=(ppy-qy)*.1;var i=document.getElementById("ci");if(i)i.style.transform="translate("+qx+"px,"+qy+"px) scale(1.2)";if(!SW&&!ST)document.getElementById("c3").style.transform="rotateY("+(A+cx2)+"deg) rotateX("+-cy2+"deg)";requestAnimationFrame(raf)}
 function doFlip(){F=!F;ST=true;var c=document.getElementById("c3");c.style.transition="transform .55s cubic-bezier(.4,0,.2,1)";A+=(F?-180:180);c.style.transform="rotateY("+A+"deg)";setTimeout(function(){ST=false;c.style.transition="none"},600)}
