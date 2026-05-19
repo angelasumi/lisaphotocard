@@ -16,7 +16,7 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 .fw img{width:100%;display:block;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4));transition:opacity .4s,transform .5s}
 .fw.torn img{opacity:0;transform:scale(.9) translateY(-20px);height:0;overflow:hidden}
 .ht{font-size:13px;color:rgba(255,255,255,.25);text-align:center;margin-bottom:14px;animation:bob 2s ease-in-out infinite;transition:opacity .3s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .ob{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:100px;padding:13px 38px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:24px;transition:opacity .3s}
 #s2{padding-top:44px}
 .cz{width:85vw;max-width:320px;aspect-ratio:.648;perspective:1000px;flex-shrink:0;cursor:pointer}
@@ -35,9 +35,6 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 .nfo h2{font-size:19px;font-weight:600;margin-bottom:3px}
 .nfo p{font-size:13px;color:rgba(255,255,255,.35)}
 .sb{width:85vw;max-width:320px;padding:15px;border:none;border-radius:100px;background:linear-gradient(90deg,#3B82E8,#6366F1);color:#fff;font-size:16px;font-weight:600;cursor:pointer;opacity:0;animation:up .5s ease forwards .5s;transform:translateY(10px)}
-.mb{background:rgba(59,130,232,.15);border:1px solid rgba(59,130,232,.3);color:rgba(59,130,232,.9);border-radius:100px;padding:12px 28px;font-size:14px;font-weight:600;cursor:pointer;margin-top:12px;opacity:0;animation:up .5s ease forwards .6s;transform:translateY(10px)}
-.mb.ok{background:rgba(52,199,89,.15);border-color:rgba(52,199,89,.3);color:rgba(52,199,89,.9)}
-.mb.no{background:rgba(255,69,58,.1);border-color:rgba(255,69,58,.2);color:rgba(255,69,58,.7)}
 .fh{margin-top:12px;font-size:11px;color:rgba(255,255,255,.18);opacity:0;animation:up .5s ease forwards .7s;transform:translateY(10px)}
 .pts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .pt{position:absolute;border-radius:50%;opacity:0}
@@ -53,8 +50,8 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 <video class="fv" id="vid" muted playsinline preload="auto"></video>
 <img src="foil.png"/>
 </div></div>
-<div class="ht" id="ht">&uarr; Swipe up to open</div>
-<button class="ob" id="ob">Open Pack</button>
+<div class="ht" id="ht">&darr; Swipe down to tear open</div>
+<button class="ob" id="ob">Tear open</button>
 </div>
 <div class="v off" id="s2">
 <div class="pts" id="pts"></div>
@@ -67,7 +64,6 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 </div></div>
 <div class="nfo"><h2>You&#8217;ve unlocked a photocard.</h2><p>Exclusive to Meta Glasses Lisa Edition.</p></div>
 <button class="sb" id="sb">Share</button>
-<button class="mb" id="mb">Tap to Enable Tilt Effect</button>
 <div class="fh">Swipe or tap card to flip &middot; Tilt for holographic</div>
 </div>
 <script>
@@ -78,8 +74,8 @@ document.getElementById("x2").addEventListener("click",function(){location.reloa
 var torn=false;
 document.getElementById("ob").addEventListener("click",tear);
 var fy=0,fon=false;
-document.getElementById("fa").addEventListener("touchstart",function(e){if(!torn){fy=e.touches[0].clientY;fon=true}});
-document.getElementById("fa").addEventListener("touchmove",function(e){if(!fon||torn)return;if(fy-e.touches[0].clientY>45){fon=false;tear()}});
+document.getElementById("fa").addEventListener("touchstart",function(e){if(!torn){fy=e.touches[0].clientY;fon=true;reqG()}});
+document.getElementById("fa").addEventListener("touchmove",function(e){if(!fon||torn)return;if(e.touches[0].clientY-fy>45){fon=false;tear()}});
 document.getElementById("fa").addEventListener("touchend",function(){fon=false});
 function tear(){if(torn)return;torn=true;reqG();
   document.getElementById("ht").style.opacity="0";
@@ -120,28 +116,12 @@ function initFlip(){
 }
 function setH(a,hx,hy,o){var h=document.querySelectorAll(".hl");for(var i=0;i<h.length;i++){h[i].style.setProperty("--a",a+"deg");h[i].style.setProperty("--x",(hx-60)+"%");h[i].style.setProperty("--y",(hy-60)+"%");h[i].style.setProperty("--r",a+"deg");h[i].style.setProperty("--cx",hx+"%");h[i].style.setProperty("--cy",hy+"%");h[i].style.setProperty("--o",o)}}
 function onT(e){var g=e.gamma||0,b=e.beta||0,bn=Math.max(-60,Math.min(60,b-45));ppx=Math.max(-20,Math.min(20,-g*.6));ppy=Math.max(-14,Math.min(14,-bn*.35));if(!SW&&!ST){tx=Math.max(-12,Math.min(12,g*.35));ty=Math.max(-10,Math.min(10,bn*.25))}setH(135+g*2.5,50+g*1.8,50+bn,Math.min(1,(Math.abs(g)+Math.abs(bn))/20))}
-document.getElementById("mb").addEventListener("click",function(){
-  var btn=document.getElementById("mb");
-  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
-    DeviceOrientationEvent.requestPermission().then(function(s){
-      if(s==="granted"){
-        window.addEventListener("deviceorientation",onT);
-        btn.textContent="Tilt Active";btn.classList.add("ok");
-      }else{
-        btn.textContent="Motion Denied — check Safari Settings";btn.classList.add("no");
-      }
-    }).catch(function(e){
-      btn.textContent="Error: "+e.message;btn.classList.add("no");
-    });
-  }else if(window.DeviceOrientationEvent){
-    window.addEventListener("deviceorientation",onT);
-    btn.textContent="Tilt Active";btn.classList.add("ok");
-  }else{
-    btn.textContent="Device motion not supported";btn.classList.add("no");
-  }
-});
+var gyroOn=false,iosGyro=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
+function attachGyro(){if(gyroOn)return;gyroOn=true;window.addEventListener("deviceorientation",onT);try{sessionStorage.setItem("gyro","1")}catch(e){}}
+function reqG(){if(gyroOn)return;if(iosGyro){try{DeviceOrientationEvent.requestPermission().then(function(s){if(s==="granted")attachGyro()}).catch(function(){})}catch(e){}}else if(window.DeviceOrientationEvent){attachGyro()}}
+if(!iosGyro&&window.DeviceOrientationEvent)attachGyro();
+if(iosGyro){try{if(sessionStorage.getItem("gyro")==="1")attachGyro()}catch(e){}}
 
-function reqG(){if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){DeviceOrientationEvent.requestPermission().then(function(s){if(s==="granted")window.addEventListener("deviceorientation",onT)}).catch(function(){})}}
-function initHolo(){raf();if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function"){window.addEventListener("deviceorientation",onT)}reqG();document.body.addEventListener("click",reqG,{once:true});var cf=document.getElementById("cf");cf.addEventListener("touchmove",function(e){if(SW)return;var t=e.touches[0],r=cf.getBoundingClientRect();var x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2)});cf.addEventListener("touchend",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)});cf.addEventListener("mousemove",function(e){var r=cf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2.5)});cf.addEventListener("mouseleave",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)})}
+function initHolo(){raf();document.body.addEventListener("click",reqG,{once:true});var cf=document.getElementById("cf");cf.addEventListener("touchmove",function(e){if(SW)return;var t=e.touches[0],r=cf.getBoundingClientRect();var x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2)});cf.addEventListener("touchend",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)});cf.addEventListener("mousemove",function(e){var r=cf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2.5)});cf.addEventListener("mouseleave",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)})}
 </script>
 </body></html>
