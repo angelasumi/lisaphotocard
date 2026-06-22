@@ -2,13 +2,14 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Lisa Photocard</title>
+<title>Lisa Bias Cards</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff;width:100%;height:100%;overflow:hidden;position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;transition:opacity .4s,transform .4s}
 .v.off{opacity:0;pointer-events:none;transform:translateY(-50px)}
-.xb{position:absolute;top:16px;left:16px;width:30px;height:30px;background:rgba(255,255,255,.12);border:none;border-radius:50%;color:#fff;font-size:16px;cursor:pointer;z-index:20;display:flex;align-items:center;justify-content:center}
+.xb{position:absolute;top:16px;left:16px;width:30px;height:30px;background:rgba(255,255,255,.12);border:none;border-radius:50%;color:#fff;font-size:16px;cursor:pointer;z-index:40;display:flex;align-items:center;justify-content:center}
+/* ---------- pack tear ---------- */
 .fa{flex:1;display:flex;align-items:center;justify-content:center;width:100%;touch-action:none}
 .fw{width:85vw;max-width:320px}
 .fv{width:100%;display:block;opacity:0;height:0;overflow:hidden;transition:opacity .15s}
@@ -18,29 +19,70 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 .ht{font-size:13px;color:rgba(255,255,255,.25);text-align:center;margin-bottom:14px;animation:bob 2s ease-in-out infinite;transition:opacity .3s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .ob{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:100px;padding:13px 38px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:24px;transition:opacity .3s}
-#s2{padding-top:44px}
-.cz{width:85vw;max-width:320px;aspect-ratio:.648;perspective:1000px;flex-shrink:0;cursor:pointer}
+/* ---------- stack reveal ---------- */
+#s2{padding-top:40px}
+.cnt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:2px;height:14px}
+.dots{display:flex;gap:6px;height:6px;margin-bottom:10px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s}
+.dots i.on{background:#fff;transform:scale(1.25)}
+.dots i.got{background:rgba(255,255,255,.55)}
+.stack{flex:1;display:flex;align-items:center;justify-content:center;width:100%;position:relative;touch-action:none}
+.cz{width:78vw;max-width:300px;aspect-ratio:.648;perspective:1000px;position:absolute;cursor:pointer;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .45s}
 .c3{width:100%;height:100%;position:relative;transform-style:preserve-3d;will-change:transform;border-radius:16px}
 .cf,.cb{position:absolute;inset:0;border-radius:16px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
 .cf{background:#d8d0c8;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:rotateY(0deg)}
-.cf>img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;transition:transform .06s ease-out}
+.cf>.ci{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;transition:transform .06s ease-out}
+/* per-card accent tint + frame + labels */
+.tint{position:absolute;inset:0;border-radius:16px;background:var(--ac,#3B82E8);mix-blend-mode:soft-light;opacity:var(--to,.3);z-index:1;pointer-events:none}
+.frm{position:absolute;inset:0;border-radius:16px;border:3px solid var(--ac,#3B82E8);box-shadow:inset 0 0 24px rgba(0,0,0,.35);z-index:4;pointer-events:none}
+.badge{position:absolute;top:10px;right:10px;z-index:6;font-size:9px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:100px;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25)}
+.r-rare .badge{background:linear-gradient(90deg,#6366F1,#A855F7);border-color:transparent}
+.r-holo .badge{background:linear-gradient(90deg,#ff5e9a,#ffd24a,#5ad1ff,#b07cff);border-color:transparent;color:#1a1020}
+.num{position:absolute;top:10px;left:10px;z-index:6;font-size:10px;font-weight:700;color:rgba(255,255,255,.85);background:rgba(0,0,0,.4);padding:3px 8px;border-radius:100px}
+.plate{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
+.plate h3{font-size:18px;font-weight:700;letter-spacing:.01em}
+.plate p{font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+/* holographic layers */
 .hl{position:absolute;inset:0;border-radius:16px;z-index:3;pointer-events:none;overflow:hidden}
 .hl1{position:absolute;inset:0;border-radius:16px;background:linear-gradient(var(--a,135deg),transparent 10%,rgba(255,255,255,.22) 42%,rgba(200,215,255,.14) 58%,transparent 90%);opacity:var(--o,0);transition:opacity .1s}
 .hl2{position:absolute;width:120%;height:120%;top:var(--y,-10%);left:var(--x,-10%);background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 35%);opacity:var(--o,0);transition:all .08s}
 .hl3{position:absolute;inset:0;border-radius:16px;background:conic-gradient(from var(--r,0deg) at var(--cx,50%) var(--cy,50%),rgba(255,90,90,.05),rgba(255,210,90,.04),rgba(90,255,90,.04),rgba(90,210,255,.05),rgba(210,90,255,.04),rgba(255,90,90,.05));opacity:var(--o,0);transition:opacity .12s}
+.r-common .hl3{display:none}
+.r-holo .hl3{filter:saturate(2.4) brightness(1.3)}
 .cb{transform:rotateY(180deg);box-shadow:0 8px 32px rgba(0,0,0,.4);overflow:hidden}
 .cb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
-.nfo{text-align:center;margin:20px 0 16px;opacity:0;animation:up .5s ease forwards .3s;transform:translateY(10px)}
-@keyframes up{to{opacity:1;transform:translateY(0)}}
-.nfo h2{font-size:19px;font-weight:600;margin-bottom:3px}
-.nfo p{font-size:13px;color:rgba(255,255,255,.35)}
-.sb{width:85vw;max-width:320px;padding:15px;border:none;border-radius:100px;background:linear-gradient(90deg,#3B82E8,#6366F1);color:#fff;font-size:16px;font-weight:600;cursor:pointer;opacity:0;animation:up .5s ease forwards .5s;transform:translateY(10px)}
-.fh{margin-top:12px;font-size:11px;color:rgba(255,255,255,.18);opacity:0;animation:up .5s ease forwards .7s;transform:translateY(10px)}
+.cb>.frm{z-index:4}
 .cpop{animation:cpop .7s cubic-bezier(.3,1.5,.6,1) forwards}
 @keyframes cpop{0%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+.cz.idle{animation:flt 3.4s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.nfo{text-align:center;margin:14px 0 10px;min-height:46px}
+.nfo h2{font-size:19px;font-weight:600;margin-bottom:3px}
+.nfo p{font-size:12px;color:rgba(255,255,255,.4)}
+.row{display:flex;gap:10px;width:78vw;max-width:300px;margin-bottom:8px}
+.btn{flex:1;padding:14px;border:none;border-radius:100px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .3s}
+.btn.alt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff}
+.btn.go{background:linear-gradient(90deg,#3B82E8,#6366F1);color:#fff}
+.fh{font-size:11px;color:rgba(255,255,255,.18);margin-bottom:18px}
+/* ---------- bias wall ---------- */
+#s3{padding:54px 18px 24px;justify-content:flex-start}
+.wh{font-size:22px;font-weight:700;margin-bottom:2px}
+.wsub{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:380px}
+.mini{aspect-ratio:.648;border-radius:10px;position:relative;overflow:hidden;border:2px solid var(--ac,#3B82E8);box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;transform:translateY(12px) scale(.9);animation:up .45s ease forwards}
+.mini>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini .mt{position:absolute;inset:0;background:var(--ac);mix-blend-mode:soft-light;opacity:.3}
+.mini .mb{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:9px;font-weight:700;text-align:center}
+.mini .mr{position:absolute;top:4px;right:4px;font-size:7px;font-weight:800;letter-spacing:.06em;padding:2px 5px;border-radius:100px;background:rgba(0,0,0,.5)}
+.mini.r-holo .mr{background:linear-gradient(90deg,#ff5e9a,#ffd24a,#5ad1ff);color:#1a1020}
+.mini.r-rare .mr{background:linear-gradient(90deg,#6366F1,#A855F7)}
+@keyframes up{to{opacity:1;transform:translateY(0) scale(1)}}
+.wbtn{margin-top:auto;width:100%;max-width:380px;padding:15px;border:none;border-radius:100px;background:linear-gradient(90deg,#3B82E8,#6366F1);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
+
+<!-- 1. PACK -->
 <div class="v" id="s1">
 <button class="xb" id="x1">&times;</button>
 <div class="fa" id="fa"><div class="fw" id="fw">
@@ -48,25 +90,50 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#00
 <img src="foil.png"/>
 </div></div>
 <div class="ht" id="ht">&darr; Tap or swipe down to tear open</div>
-<button class="ob" id="ob">Tear open</button>
+<button class="ob" id="ob">Tear open pack</button>
 </div>
+
+<!-- 2. STACK -->
 <div class="v off" id="s2">
 <button class="xb" id="x2">&times;</button>
-<div class="cz" id="cz"><div class="c3" id="c3">
-<div class="cf" id="cf"><img id="ci" src="lisa.png"/>
-<div class="hl"><div class="hl1"></div><div class="hl2"></div><div class="hl3"></div></div></div>
-<div class="cb"><img src="back.png"/>
-<div class="hl"><div class="hl1"></div><div class="hl2"></div><div class="hl3"></div></div></div>
-</div></div>
-<div class="nfo"><h2>You&#8217;ve unlocked a photocard.</h2><p>Exclusive to Meta Glasses Lisa Edition.</p></div>
-<button class="sb" id="sb">Share</button>
-<div class="fh">Swipe or tap card to flip &middot; Tilt for holographic</div>
+<div class="cnt" id="cnt"></div>
+<div class="dots" id="dots"></div>
+<div class="stack" id="stack"></div>
+<div class="nfo" id="nfo"></div>
+<div class="row">
+  <button class="btn alt" id="share">Share</button>
+  <button class="btn go" id="next">Next card &rarr;</button>
 </div>
-<script>
+<div class="fh">Tap to flip &middot; tilt for holo &middot; swipe up for next</div>
+</div>
 
+<!-- 3. BIAS WALL -->
+<div class="v off" id="s3">
+<button class="xb" id="x3">&times;</button>
+<div class="wh">Your Bias Wall</div>
+<div class="wsub" id="wsub"></div>
+<div class="grid" id="grid"></div>
+<button class="wbtn" id="wshare">Share your collection</button>
+</div>
+
+<script>
+/* ---------------- card data ---------------- */
+var CARDS=[
+ {n:"First Light", m:"First photo taken",   r:"common", ac:"#5AA9E6", to:.22, holo:.5},
+ {n:"Backstage",   m:"7-day streak",        r:"rare",   ac:"#A855F7", to:.34, holo:1.0},
+ {n:"Encore",      m:"Shared to Instagram", r:"holo",   ac:"#EC4899", to:.3,  holo:1.8},
+ {n:"B-Side",      m:"Connected your music",r:"rare",   ac:"#14B8A6", to:.32, holo:1.0},
+ {n:"Bias",        m:"365-day devotion",    r:"holo",   ac:"#F5C542", to:.28, holo:2.2}
+];
+var RLBL={common:"COMMON",rare:"RARE",holo:"HOLOGRAPHIC"};
+var N=CARDS.length;
+
+/* ---------------- pack tear (unchanged flow) ---------------- */
 document.getElementById("vid").src="tear.mp4";
-document.getElementById("x1").addEventListener("click",function(){location.reload()});
-document.getElementById("x2").addEventListener("click",function(){location.reload()});
+function reset(){location.reload()}
+document.getElementById("x1").addEventListener("click",reset);
+document.getElementById("x2").addEventListener("click",reset);
+document.getElementById("x3").addEventListener("click",reset);
 var torn=false;
 document.getElementById("ob").addEventListener("click",tear);
 document.getElementById("fa").addEventListener("click",tear);
@@ -88,29 +155,147 @@ function tear(){if(torn)return;torn=true;reqG();
     }).catch(function(){fw.classList.add("torn");setTimeout(go,400)});
   }else{fw.classList.add("torn");setTimeout(go,400)}
 }
-var shown=false;
-function go(){if(shown)return;shown=true;
+
+/* ---------------- build the stack ---------------- */
+var els=[],st=[],idx=0,act=null,built=false;
+function buildStack(){
+  if(built)return;built=true;
+  var stack=document.getElementById("stack");
+  CARDS.forEach(function(c,i){
+    var z=document.createElement("div");
+    z.className="cz r-"+c.r;z.dataset.i=i;z.dataset.holo=c.holo;
+    z.style.setProperty("--ac",c.ac);z.style.setProperty("--to",c.to);
+    z.innerHTML=
+      '<div class="c3">'+
+        '<div class="cf">'+
+          '<img class="ci" src="lisa.png"/>'+
+          '<div class="tint"></div>'+
+          '<div class="hl"><div class="hl1"></div><div class="hl2"></div><div class="hl3"></div></div>'+
+          '<div class="frm"></div>'+
+          '<div class="num">#'+(i+1)+'</div>'+
+          '<div class="badge">'+RLBL[c.r]+'</div>'+
+          '<div class="plate"><h3>'+c.n+'</h3><p>'+c.m+'</p></div>'+
+        '</div>'+
+        '<div class="cb">'+
+          '<img src="back.png"/>'+
+          '<div class="hl"><div class="hl1"></div><div class="hl2"></div><div class="hl3"></div></div>'+
+          '<div class="frm"></div>'+
+        '</div>'+
+      '</div>';
+    stack.appendChild(z);
+    els.push(z);st.push({F:false,A:0});
+    attachCard(z,i);
+  });
+}
+/* position the growing pile: i<=idx are dealt, idx is the top/active card */
+function layout(){
+  els.forEach(function(el,i){
+    if(i>idx){el.style.display="none";el.style.opacity="0";el.style.pointerEvents="none";return;}
+    el.style.display="";
+    var d=idx-i;
+    if(d===0){el.style.pointerEvents="auto";return;} /* top card handled by deal()/idle float */
+    el.classList.remove("idle");
+    var seed=((i*53)%7)-3;                 /* deterministic -3..3deg lean */
+    el.style.transition="transform .5s cubic-bezier(.4,0,.2,1),opacity .5s";
+    el.style.transform="translate("+(seed*1.6)+"px,"+(d*6+8)+"px) rotate("+seed+"deg) scale("+(1-d*.02)+")";
+    el.style.opacity=Math.max(.4,1-d*.14);
+    el.style.zIndex=50-d;
+    el.style.pointerEvents="none";
+    var c2=el.querySelector(".c3");c2.style.transition="transform .45s";c2.style.transform="rotateY(0deg)";st[i].A=0;st[i].F=false;
+  });
+}
+/* fly a new card in with a springy moment, then let it settle on top of the pile */
+function deal(i){
+  var el=els[i];
+  el.classList.remove("idle");
+  el.style.display="";el.style.zIndex=60;el.style.pointerEvents="auto";
+  el.style.transition="none";el.style.opacity="0";
+  el.style.transform="translateY(135%) scale(.72) rotate(-2deg)";
+  var c=el.querySelector(".c3");c.style.transition="none";c.style.transform="rotateY(0deg)";
+  void el.offsetWidth;                     /* reflow so the entrance animates */
+  el.style.transition="transform .62s cubic-bezier(.34,1.56,.64,1),opacity .35s";
+  el.style.opacity="1";el.style.transform="";
+  setTimeout(function(){if(idx===i){el.style.zIndex=50;el.classList.add("idle")}},640);
+}
+function setActive(){
+  act=els[idx];
+  document.getElementById("cnt").textContent="Card "+(idx+1)+" of "+N;
+  var c=CARDS[idx];
+  document.getElementById("nfo").innerHTML="<h2>"+c.n+"</h2><p>"+c.m+" &middot; "+RLBL[c.r]+"</p>";
+  var nb=document.getElementById("next");
+  nb.textContent=(idx>=N-1)?"See your Bias Wall ✨":"Next card →";
+  var dots=document.getElementById("dots");
+  for(var k=0;k<dots.children.length;k++){
+    dots.children[k].className=k<idx?"got":(k===idx?"on":"");
+  }
+}
+function dealNext(){
+  if(idx>=N-1){showWall();return;}
+  idx++;
+  setActive();
+  layout();        /* sink the previously dealt cards into the pile */
+  deal(idx);       /* new card gets its moment, then joins on top */
+}
+document.getElementById("next").addEventListener("click",dealNext);
+document.getElementById("share").addEventListener("click",function(){flash(this,"Shared ✓")});
+
+function go(){if(built&&document.getElementById("s2").className.indexOf("off")<0)return;
+  buildStack();
+  var dots=document.getElementById("dots");dots.innerHTML="";
+  for(var i=0;i<N;i++)dots.appendChild(document.createElement("i"));
+  idx=-1;
+  els.forEach(function(el){el.style.display="none"});
   document.getElementById("s1").classList.add("off");
   setTimeout(function(){
     document.getElementById("s2").classList.remove("off");
-    var c=document.getElementById("c3");c.classList.add("cpop");
-    c.addEventListener("animationend",function(){c.style.animation="none";A=0;c.style.transform="rotateY(0deg)"},{"once":true});
-    initFlip();initHolo();
+    raf();
+    dealNext();    /* deal the first card onto the empty pile */
   },150);
 }
-var F=false,SW=false,ST=false,A=0,tx=0,ty=0,cx2=0,cy2=0,ppx=0,ppy=0,qx=0,qy=0;
-function raf(){cx2+=(tx-cx2)*.12;cy2+=(ty-cy2)*.12;qx+=(ppx-qx)*.1;qy+=(ppy-qy)*.1;var i=document.getElementById("ci");if(i)i.style.transform="translate("+qx+"px,"+qy+"px) scale(1.2)";if(!SW&&!ST)document.getElementById("c3").style.transform="rotateY("+(A+cx2)+"deg) rotateX("+-cy2+"deg)";requestAnimationFrame(raf)}
-function doFlip(){F=!F;ST=true;var c=document.getElementById("c3");c.style.transition="transform .55s cubic-bezier(.4,0,.2,1)";A+=(F?-180:180);c.style.transform="rotateY("+A+"deg)";setTimeout(function(){ST=false;c.style.transition="none"},600)}
-function initFlip(){
-  var z=document.getElementById("cz"),c=document.getElementById("c3"),sx=0,mv=false,tch=false;
-  z.addEventListener("touchstart",function(e){tch=true;sx=e.touches[0].clientX;mv=false;SW=true;c.style.transition="none";tx=0;ty=0});
-  z.addEventListener("touchmove",function(e){if(!SW)return;var dx=e.touches[0].clientX-sx;if(Math.abs(dx)>5)mv=true;c.style.transform="rotateY("+(A+dx*.5)+"deg)"});
-  z.addEventListener("touchend",function(e){if(!SW)return;SW=false;c.style.transition="transform .5s cubic-bezier(.4,0,.2,1)";if(mv){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){if(dx>0)A+=180;else A-=180;F=!F}c.style.transform="rotateY("+A+"deg)";ST=true;setTimeout(function(){ST=false;c.style.transition="none"},600)}else{reqG();doFlip()}});
-  z.addEventListener("mousedown",function(e){if(tch)return;sx=e.clientX;mv=false;SW=true;c.style.transition="none";e.preventDefault()});
-  window.addEventListener("mousemove",function(e){if(tch||!SW)return;var dx=e.clientX-sx;if(Math.abs(dx)>5)mv=true;c.style.transform="rotateY("+(A+dx*.5)+"deg)"});
-  window.addEventListener("mouseup",function(e){if(tch||!SW)return;SW=false;c.style.transition="transform .5s cubic-bezier(.4,0,.2,1)";if(mv){var dx=e.clientX-sx;if(Math.abs(dx)>40){if(dx>0)A+=180;else A-=180;F=!F}c.style.transform="rotateY("+A+"deg)"}else{doFlip()}});
+
+/* ---------------- per-card flip / holo / swipe ---------------- */
+var SW=false,ST=false,tx=0,ty=0,cx2=0,cy2=0,ppx=0,ppy=0,qx=0,qy=0;
+function raf(){
+  cx2+=(tx-cx2)*.12;cy2+=(ty-cy2)*.12;qx+=(ppx-qx)*.1;qy+=(ppy-qy)*.1;
+  if(act){
+    var im=act.querySelector(".ci");if(im)im.style.transform="translate("+qx+"px,"+qy+"px) scale(1.2)";
+    if(!SW&&!ST){var c=act.querySelector(".c3");c.style.transform="rotateY("+(st[idx].A+cx2)+"deg) rotateX("+(-cy2)+"deg)";}
+  }
+  requestAnimationFrame(raf);
 }
-function setH(a,hx,hy,o){var h=document.querySelectorAll(".hl");for(var i=0;i<h.length;i++){h[i].style.setProperty("--a",a+"deg");h[i].style.setProperty("--x",(hx-60)+"%");h[i].style.setProperty("--y",(hy-60)+"%");h[i].style.setProperty("--r",a+"deg");h[i].style.setProperty("--cx",hx+"%");h[i].style.setProperty("--cy",hy+"%");h[i].style.setProperty("--o",o)}}
+function doFlip(){var s=st[idx];s.F=!s.F;ST=true;var c=act.querySelector(".c3");c.style.transition="transform .55s cubic-bezier(.4,0,.2,1)";s.A+=(s.F?-180:180);c.style.transform="rotateY("+s.A+"deg)";setTimeout(function(){ST=false;c.style.transition="none"},600)}
+function setH(a,hx,hy,o){if(!act)return;var mul=+act.dataset.holo||1;var h=act.querySelectorAll(".hl");for(var i=0;i<h.length;i++){h[i].style.setProperty("--a",a+"deg");h[i].style.setProperty("--x",(hx-60)+"%");h[i].style.setProperty("--y",(hy-60)+"%");h[i].style.setProperty("--r",a+"deg");h[i].style.setProperty("--cx",hx+"%");h[i].style.setProperty("--cy",hy+"%");h[i].style.setProperty("--o",Math.min(1,o*mul))}}
+function resetH(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)}
+function holoAt(cf,pt,k){var r=cf.getBoundingClientRect();var x=(pt.clientX-r.left)/r.width-.5,y=(pt.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*k)}
+
+function attachCard(el,i){
+  var c=el.querySelector(".c3"),cf=el.querySelector(".cf"),sx=0,sy=0,mv=false,vert=false,tch=false;
+  function start(x,y){sx=x;sy=y;mv=false;vert=false;SW=true;el.classList.remove("idle");c.style.transition="none";tx=0;ty=0}
+  function move(x,y){if(!SW)return;var dx=x-sx,dy=y-sy;if(Math.abs(dx)>5||Math.abs(dy)>5)mv=true;
+    if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){vert=true;el.style.transition="none";el.style.transform="translateY("+Math.min(0,dy)+"px)";el.style.opacity=Math.max(.3,1+dy/300)}
+    else{vert=false;el.style.transform="";c.style.transform="rotateY("+(st[i].A+dx*.5)+"deg)"}}
+  function end(x,y){if(!SW)return;SW=false;var dx=x-sx,dy=y-sy;
+    if(vert&&dy<-60){dealNext();return}
+    el.style.transition="transform .4s,opacity .4s";el.style.transform="";el.style.opacity="1";
+    setTimeout(function(){if(act===el)el.classList.add("idle")},420);
+    c.style.transition="transform .5s cubic-bezier(.4,0,.2,1)";
+    if(mv&&!vert&&Math.abs(dx)>40){if(dx>0)st[i].A+=180;else st[i].A-=180;st[i].F=!st[i].F;c.style.transform="rotateY("+st[i].A+"deg)";ST=true;setTimeout(function(){ST=false;c.style.transition="none"},600)}
+    else if(!mv){reqG();doFlip()}
+    else{c.style.transform="rotateY("+st[i].A+"deg)";ST=true;setTimeout(function(){ST=false;c.style.transition="none"},600)}
+  }
+  el.addEventListener("touchstart",function(e){tch=true;start(e.touches[0].clientX,e.touches[0].clientY);reqG()});
+  el.addEventListener("touchmove",function(e){move(e.touches[0].clientX,e.touches[0].clientY)});
+  el.addEventListener("touchend",function(e){end(e.changedTouches[0].clientX,e.changedTouches[0].clientY)});
+  el.addEventListener("mousedown",function(e){if(tch)return;start(e.clientX,e.clientY);e.preventDefault()});
+  window.addEventListener("mousemove",function(e){if(tch)return;if(SW&&act===el)move(e.clientX,e.clientY)});
+  window.addEventListener("mouseup",function(e){if(tch)return;if(SW&&act===el)end(e.clientX,e.clientY)});
+  cf.addEventListener("touchmove",function(e){if(SW||act!==el)return;holoAt(cf,e.touches[0],2)});
+  cf.addEventListener("touchend",function(){if(act===el)resetH()});
+  cf.addEventListener("mousemove",function(e){if(act!==el||tch)return;holoAt(cf,e,2.5)});
+  cf.addEventListener("mouseleave",function(){if(act===el)resetH()});
+}
+
+/* ---------------- gyro (unchanged) ---------------- */
 function onT(e){var g=e.gamma||0,b=e.beta||0,bn=Math.max(-60,Math.min(60,b-45));ppx=Math.max(-20,Math.min(20,-g*.6));ppy=Math.max(-14,Math.min(14,-bn*.35));if(!SW&&!ST){tx=Math.max(-12,Math.min(12,g*.35));ty=Math.max(-10,Math.min(10,bn*.25))}setH(135+g*2.5,50+g*1.8,50+bn,Math.min(1,(Math.abs(g)+Math.abs(bn))/20))}
 var gyroOn=false,gyroPending=false,iosGyro=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
 function attachGyro(){if(gyroOn)return;gyroOn=true;window.addEventListener("deviceorientation",onT);try{sessionStorage.setItem("gyro","1")}catch(e){}}
@@ -119,8 +304,23 @@ if(!iosGyro&&window.DeviceOrientationEvent)attachGyro();
 if(iosGyro){try{if(sessionStorage.getItem("gyro")==="1")attachGyro()}catch(e){}}
 document.body.addEventListener("click",reqG,true);
 document.body.addEventListener("pointerup",reqG,true);
-document.getElementById("fa").addEventListener("pointerup",reqG);
 
-function initHolo(){raf();var cf=document.getElementById("cf");cf.addEventListener("touchmove",function(e){if(SW)return;var t=e.touches[0],r=cf.getBoundingClientRect();var x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2)});cf.addEventListener("touchend",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)});cf.addEventListener("mousemove",function(e){var r=cf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2.5)});cf.addEventListener("mouseleave",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)})}
+/* ---------------- bias wall ---------------- */
+function showWall(){
+  var grid=document.getElementById("grid");grid.innerHTML="";
+  var holo=CARDS.filter(function(c){return c.r==="holo"}).length;
+  document.getElementById("wsub").textContent=N+" of "+N+" collected · "+holo+" holographic";
+  CARDS.forEach(function(c,i){
+    var m=document.createElement("div");
+    m.className="mini r-"+c.r;m.style.setProperty("--ac",c.ac);m.style.animationDelay=(i*.07)+"s";
+    m.innerHTML='<img src="lisa.png"/><div class="mt"></div><div class="mr">'+RLBL[c.r]+'</div><div class="mb">'+c.n+'</div>';
+    grid.appendChild(m);
+  });
+  document.getElementById("s2").classList.add("off");
+  setTimeout(function(){document.getElementById("s3").classList.remove("off")},250);
+}
+document.getElementById("wshare").addEventListener("click",function(){flash(this,"Collection shared ✓")});
+
+function flash(btn,txt){var o=btn.textContent;btn.textContent=txt;btn.style.opacity=".7";setTimeout(function(){btn.textContent=o;btn.style.opacity="1"},1400)}
 </script>
 </body></html>

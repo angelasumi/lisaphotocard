@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Lisa Photocard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff;width:100%;height:100%;overflow:hidden;position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;transition:opacity .4s,transform .4s}
+.v.off{opacity:0;pointer-events:none;transform:translateY(-50px)}
+.xb{position:absolute;top:16px;left:16px;width:30px;height:30px;background:rgba(255,255,255,.12);border:none;border-radius:50%;color:#fff;font-size:16px;cursor:pointer;z-index:20;display:flex;align-items:center;justify-content:center}
+.fa{flex:1;display:flex;align-items:center;justify-content:center;width:100%;touch-action:none}
+.fw{width:85vw;max-width:320px}
+.fv{width:100%;display:block;opacity:0;height:0;overflow:hidden;transition:opacity .15s}
+.fv.on{opacity:1;height:auto}
+.fw img{width:100%;display:block;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4));transition:opacity .4s,transform .5s}
+.fw.torn img{opacity:0;transform:scale(.9) translateY(-20px);height:0;overflow:hidden}
+.ht{font-size:13px;color:rgba(255,255,255,.25);text-align:center;margin-bottom:14px;animation:bob 2s ease-in-out infinite;transition:opacity .3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.ob{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:100px;padding:13px 38px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:24px;transition:opacity .3s}
+#s2{padding-top:44px}
+.cz{width:85vw;max-width:320px;aspect-ratio:.648;perspective:1000px;flex-shrink:0;cursor:pointer}
+.c3{width:100%;height:100%;position:relative;transform-style:preserve-3d;will-change:transform;border-radius:16px}
+.cf,.cb{position:absolute;inset:0;border-radius:16px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.cf{background:#d8d0c8;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:rotateY(0deg)}
+.cf>img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;transition:transform .06s ease-out}
+.hl{position:absolute;inset:0;border-radius:16px;z-index:3;pointer-events:none;overflow:hidden}
+.hl1{position:absolute;inset:0;border-radius:16px;background:linear-gradient(var(--a,135deg),transparent 10%,rgba(255,255,255,.22) 42%,rgba(200,215,255,.14) 58%,transparent 90%);opacity:var(--o,0);transition:opacity .1s}
+.hl2{position:absolute;width:120%;height:120%;top:var(--y,-10%);left:var(--x,-10%);background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 35%);opacity:var(--o,0);transition:all .08s}
+.hl3{position:absolute;inset:0;border-radius:16px;background:conic-gradient(from var(--r,0deg) at var(--cx,50%) var(--cy,50%),rgba(255,90,90,.05),rgba(255,210,90,.04),rgba(90,255,90,.04),rgba(90,210,255,.05),rgba(210,90,255,.04),rgba(255,90,90,.05));opacity:var(--o,0);transition:opacity .12s}
+.cb{transform:rotateY(180deg);box-shadow:0 8px 32px rgba(0,0,0,.4);overflow:hidden}
+.cb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+.nfo{text-align:center;margin:20px 0 16px;opacity:0;animation:up .5s ease forwards .3s;transform:translateY(10px)}
+@keyframes up{to{opacity:1;transform:translateY(0)}}
+.nfo h2{font-size:19px;font-weight:600;margin-bottom:3px}
+.nfo p{font-size:13px;color:rgba(255,255,255,.35)}
+.sb{width:85vw;max-width:320px;padding:15px;border:none;border-radius:100px;background:linear-gradient(90deg,#3B82E8,#6366F1);color:#fff;font-size:16px;font-weight:600;cursor:pointer;opacity:0;animation:up .5s ease forwards .5s;transform:translateY(10px)}
+.fh{margin-top:12px;font-size:11px;color:rgba(255,255,255,.18);opacity:0;animation:up .5s ease forwards .7s;transform:translateY(10px)}
+.cpop{animation:cpop .7s cubic-bezier(.3,1.5,.6,1) forwards}
+@keyframes cpop{0%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="v" id="s1">
+<button class="xb" id="x1">&times;</button>
+<div class="fa" id="fa"><div class="fw" id="fw">
+<video class="fv" id="vid" muted playsinline preload="auto"></video>
+<img src="foil.png"/>
+</div></div>
+<div class="ht" id="ht">&darr; Tap or swipe down to tear open</div>
+<button class="ob" id="ob">Tear open</button>
+</div>
+<div class="v off" id="s2">
+<button class="xb" id="x2">&times;</button>
+<div class="cz" id="cz"><div class="c3" id="c3">
+<div class="cf" id="cf"><img id="ci" src="lisa.png"/>
+<div class="hl"><div class="hl1"></div><div class="hl2"></div><div class="hl3"></div></div></div>
+<div class="cb"><img src="back.png"/>
+<div class="hl"><div class="hl1"></div><div class="hl2"></div><div class="hl3"></div></div></div>
+</div></div>
+<div class="nfo"><h2>You&#8217;ve unlocked a photocard.</h2><p>Exclusive to Meta Glasses Lisa Edition.</p></div>
+<button class="sb" id="sb">Share</button>
+<div class="fh">Swipe or tap card to flip &middot; Tilt for holographic</div>
+</div>
+<script>
+
+document.getElementById("vid").src="tear.mp4";
+document.getElementById("x1").addEventListener("click",function(){location.reload()});
+document.getElementById("x2").addEventListener("click",function(){location.reload()});
+var torn=false;
+document.getElementById("ob").addEventListener("click",tear);
+document.getElementById("fa").addEventListener("click",tear);
+var fy=0,fon=false;
+document.getElementById("fa").addEventListener("touchstart",function(e){if(!torn){fy=e.touches[0].clientY;fon=true}reqG()});
+document.getElementById("fa").addEventListener("touchmove",function(e){if(!fon||torn)return;if(e.touches[0].clientY-fy>30){fon=false;reqG();tear()}});
+document.getElementById("fa").addEventListener("touchend",function(){fon=false;reqG()});
+function tear(){if(torn)return;torn=true;reqG();
+  document.getElementById("ht").style.opacity="0";
+  document.getElementById("ob").style.opacity="0";
+  var v=document.getElementById("vid"),fw=document.getElementById("fw");
+  var p=v.play();
+  if(p&&p.then){
+    p.then(function(){
+      fw.querySelector("img").style.position="absolute";
+      fw.classList.add("torn");v.classList.add("on");
+      v.addEventListener("ended",function(){go()});
+      v.addEventListener("timeupdate",function c(){if(v.currentTime>=v.duration-.2){v.removeEventListener("timeupdate",c);go()}});
+    }).catch(function(){fw.classList.add("torn");setTimeout(go,400)});
+  }else{fw.classList.add("torn");setTimeout(go,400)}
+}
+var shown=false;
+function go(){if(shown)return;shown=true;
+  document.getElementById("s1").classList.add("off");
+  setTimeout(function(){
+    document.getElementById("s2").classList.remove("off");
+    var c=document.getElementById("c3");c.classList.add("cpop");
+    c.addEventListener("animationend",function(){c.style.animation="none";A=0;c.style.transform="rotateY(0deg)"},{"once":true});
+    initFlip();initHolo();
+  },150);
+}
+var F=false,SW=false,ST=false,A=0,tx=0,ty=0,cx2=0,cy2=0,ppx=0,ppy=0,qx=0,qy=0;
+function raf(){cx2+=(tx-cx2)*.12;cy2+=(ty-cy2)*.12;qx+=(ppx-qx)*.1;qy+=(ppy-qy)*.1;var i=document.getElementById("ci");if(i)i.style.transform="translate("+qx+"px,"+qy+"px) scale(1.2)";if(!SW&&!ST)document.getElementById("c3").style.transform="rotateY("+(A+cx2)+"deg) rotateX("+-cy2+"deg)";requestAnimationFrame(raf)}
+function doFlip(){F=!F;ST=true;var c=document.getElementById("c3");c.style.transition="transform .55s cubic-bezier(.4,0,.2,1)";A+=(F?-180:180);c.style.transform="rotateY("+A+"deg)";setTimeout(function(){ST=false;c.style.transition="none"},600)}
+function initFlip(){
+  var z=document.getElementById("cz"),c=document.getElementById("c3"),sx=0,mv=false,tch=false;
+  z.addEventListener("touchstart",function(e){tch=true;sx=e.touches[0].clientX;mv=false;SW=true;c.style.transition="none";tx=0;ty=0});
+  z.addEventListener("touchmove",function(e){if(!SW)return;var dx=e.touches[0].clientX-sx;if(Math.abs(dx)>5)mv=true;c.style.transform="rotateY("+(A+dx*.5)+"deg)"});
+  z.addEventListener("touchend",function(e){if(!SW)return;SW=false;c.style.transition="transform .5s cubic-bezier(.4,0,.2,1)";if(mv){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){if(dx>0)A+=180;else A-=180;F=!F}c.style.transform="rotateY("+A+"deg)";ST=true;setTimeout(function(){ST=false;c.style.transition="none"},600)}else{reqG();doFlip()}});
+  z.addEventListener("mousedown",function(e){if(tch)return;sx=e.clientX;mv=false;SW=true;c.style.transition="none";e.preventDefault()});
+  window.addEventListener("mousemove",function(e){if(tch||!SW)return;var dx=e.clientX-sx;if(Math.abs(dx)>5)mv=true;c.style.transform="rotateY("+(A+dx*.5)+"deg)"});
+  window.addEventListener("mouseup",function(e){if(tch||!SW)return;SW=false;c.style.transition="transform .5s cubic-bezier(.4,0,.2,1)";if(mv){var dx=e.clientX-sx;if(Math.abs(dx)>40){if(dx>0)A+=180;else A-=180;F=!F}c.style.transform="rotateY("+A+"deg)"}else{doFlip()}});
+}
+function setH(a,hx,hy,o){var h=document.querySelectorAll(".hl");for(var i=0;i<h.length;i++){h[i].style.setProperty("--a",a+"deg");h[i].style.setProperty("--x",(hx-60)+"%");h[i].style.setProperty("--y",(hy-60)+"%");h[i].style.setProperty("--r",a+"deg");h[i].style.setProperty("--cx",hx+"%");h[i].style.setProperty("--cy",hy+"%");h[i].style.setProperty("--o",o)}}
+function onT(e){var g=e.gamma||0,b=e.beta||0,bn=Math.max(-60,Math.min(60,b-45));ppx=Math.max(-20,Math.min(20,-g*.6));ppy=Math.max(-14,Math.min(14,-bn*.35));if(!SW&&!ST){tx=Math.max(-12,Math.min(12,g*.35));ty=Math.max(-10,Math.min(10,bn*.25))}setH(135+g*2.5,50+g*1.8,50+bn,Math.min(1,(Math.abs(g)+Math.abs(bn))/20))}
+var gyroOn=false,gyroPending=false,iosGyro=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
+function attachGyro(){if(gyroOn)return;gyroOn=true;window.addEventListener("deviceorientation",onT);try{sessionStorage.setItem("gyro","1")}catch(e){}}
+function reqG(){if(gyroOn||gyroPending)return;if(iosGyro){gyroPending=true;var done=false,clr=function(){if(done)return;done=true;gyroPending=false};try{DeviceOrientationEvent.requestPermission().then(function(s){clr();if(s==="granted")attachGyro()}).catch(clr);setTimeout(clr,4000)}catch(e){clr()}}else if(window.DeviceOrientationEvent){attachGyro()}}
+if(!iosGyro&&window.DeviceOrientationEvent)attachGyro();
+if(iosGyro){try{if(sessionStorage.getItem("gyro")==="1")attachGyro()}catch(e){}}
+document.body.addEventListener("click",reqG,true);
+document.body.addEventListener("pointerup",reqG,true);
+document.getElementById("fa").addEventListener("pointerup",reqG);
+
+function initHolo(){raf();var cf=document.getElementById("cf");cf.addEventListener("touchmove",function(e){if(SW)return;var t=e.touches[0],r=cf.getBoundingClientRect();var x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2)});cf.addEventListener("touchend",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)});cf.addEventListener("mousemove",function(e){var r=cf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ppx=x*-28;ppy=y*-20;tx=x*12;ty=y*8;setH(135+x*140,(x+.5)*100,(y+.5)*100,Math.max(Math.abs(x),Math.abs(y))*2.5)});cf.addEventListener("mouseleave",function(){tx=0;ty=0;ppx=0;ppy=0;setH(135,50,50,0)})}
+</script>
+</body></html>
